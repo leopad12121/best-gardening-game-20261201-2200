@@ -1,3 +1,17 @@
+// BLOOMKEEPER — a 2D canvas gardening game for the make.fun bounty
+// best-gardening-game-20261201-2200: one ten-day season in a small garden.
+// Plant radishes, tomatoes, pumpkins and the rare golden sunflower, water
+// the soil, clear weeds, shoo aphids, and earn 400 coins before the season
+// ends. The game itself lives in game/ (plain static files: game/index.html
+// plus ES modules under game/src/, no library, no network request) and the
+// four staged screenshots live in screenshots/ (first by name is the cover).
+//
+// What this entrypoint does: it copies game/ and screenshots/ from beside
+// this file into the output directory (MAKEFUN_OUTPUT_DIR, or /output in the
+// grader's container), then writes output/dossier.json — the summary the
+// judge reads — by calling buildDossier from the vendored make.fun library
+// in vendor/makefun-game.ts, under the scorer's caps. It makes no network
+// calls and changes nothing about the game; it only hands the game in.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -38,6 +52,9 @@ const caps: DossierCaps = {
   game_max_bytes: 50331648,
   game_path_max_bytes: 1000,
 };
+// The main build step: write output/dossier.json from the copied game/ and
+// screenshots/ via the vendored make.fun library (buildDossier enforces the
+// scorer's caps and refuses an entry the grader would refuse).
 try {
   writeFileSync(
     join(out, 'dossier.json'),
